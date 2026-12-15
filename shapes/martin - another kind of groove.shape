@@ -1,0 +1,28 @@
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_additive=0
+shapecode_0_thickOutline=0
+shapecode_0_textured=1
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.545996
+shapecode_0_ang=2.199115
+shapecode_0_tex_ang=0.502655
+shapecode_0_tex_zoom=2.023110
+shapecode_0_r=1.000000
+shapecode_0_g=1.000000
+shapecode_0_b=0.900000
+shapecode_0_a=0.600000
+shapecode_0_r2=0.800000
+shapecode_0_g2=0.800000
+shapecode_0_b2=0.800000
+shapecode_0_a2=0.600000
+shapecode_0_border_r=1.000000
+shapecode_0_border_g=1.000000
+shapecode_0_border_b=0.000000
+shapecode_0_border_a=0.700000
+shape_0_per_frame1=tex_ang =  1 + sin(time/9);
+shape_0_per_frame2=rad = q29;
+shape_0_per_frame3=tex_zoom = (2 + sin(time/17));
+shape_0_per_frame4=additive = q22/6;
+shape_0_per_frame5=textured = 1-bnot(q23)*q24;

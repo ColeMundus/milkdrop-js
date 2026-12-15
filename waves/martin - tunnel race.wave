@@ -1,0 +1,30 @@
+wavecode_0_enabled=1
+wavecode_0_samples=128
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=0
+wavecode_0_bAdditive=1
+wavecode_0_scaling=0.891519
+wavecode_0_smoothing=0.000000
+wavecode_0_r=1.000000
+wavecode_0_g=0.000000
+wavecode_0_b=0.000000
+wavecode_0_a=1.000000
+wave_0_init1=t1 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init2=t2 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init3=t3 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init4=t4 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init5=t5 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init6=t6 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init7=t7 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init8=t8 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
+wave_0_init9=
+wave_0_per_point1=x = sample ;
+wave_0_per_point2=y = .5+ value2*.01;
+wave_0_per_point3=
+wave_0_per_point4=a = 1*q24*((q27+1)%2);
+wave_0_per_point5=
+wave_0_per_point6=r = .5+.5*sin(time/5);
+wave_0_per_point7=g = .5+.5*sin(time/6);
+wave_0_per_point8=b = .5+.5*sin(time/13);

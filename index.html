@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>milkdrop-js — Music visualizer</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="logo.svg" alt="" />milkdrop-js</div>
+      <div class="commands">
+        <button id="fileMenu" aria-haspopup="true">File</button>
+        <button id="effects">Effects</button>
+        <button id="sprites">Sprites</button>
+        <button
+          id="library"
+          title="Preset gallery (L)"
+          aria-controls="catalog"
+          aria-expanded="false"
+        >
+          Presets
+        </button>
+        <button id="settings" title="Settings (S)">Options</button>
+        <button id="help" title="Keyboard shortcuts (F1)">Help</button>
+      </div>
+      <button id="source" title="Audio input">
+        <i data-i="audio-lines"></i><span id="label">Demo signal</span
+        ><i data-i="chevron-down"></i>
+      </button>
+    </header>
+    <main id="stage">
+      <canvas id="screen"></canvas>
+      <div id="osd" hidden>
+        <button title="Close help" id="dismiss" data-i="x"></button>
+        <strong>milkdrop-js</strong>
+        <dl>
+          <dt>F1</dt>
+          <dd>Toggle help</dd>
+          <dt>L</dt>
+          <dd>Preset gallery</dd>
+          <dt>Space</dt>
+          <dd>Random preset</dd>
+          <dt>← / Backspace</dt>
+          <dd>Previous preset</dd>
+          <dt>→</dt>
+          <dd>Next preset</dd>
+          <dt>P</dt>
+          <dd>Pause / resume</dd>
+          <dt>F9</dt>
+          <dd>Double preset mixer</dd>
+          <dt>C</dt>
+          <dd>Randomize colors</dd>
+          <dt>S</dt>
+          <dd>Options</dd>
+          <dt>F / Alt+Enter</dt>
+          <dd>Fullscreen</dd>
+          <dt>H</dt>
+          <dd>Hide controls</dd>
+          <dt>Esc</dt>
+          <dd>Close panel / show controls</dd>
+        </dl>
+      </div>
+    </main>
+    <footer>
+      <button
+        id="galleryToggle"
+        title="Preset gallery (L)"
+        aria-label="Gallery"
+        aria-controls="catalog"
+      >
+        <i data-i="layout-grid"></i><span>Gallery</span>
+      </button>
+      <div id="transport">
+        <button id="prev" title="Previous (←)" data-i="skip-back"></button>
+        <button id="pause" title="Pause (P)" data-i="pause"></button>
+        <button id="next" title="Next (→)" data-i="skip-forward"></button>
+      </div>
+      <button
+        id="random"
+        title="Random preset (Space)"
+        data-i="shuffle"
+      ></button>
+      <div id="readout">
+        <canvas
+          id="spectrum"
+          width="112"
+          height="30"
+          aria-hidden="true"
+        ></canvas>
+        <div id="playing">
+          <h1 id="title">milkdrop-js</h1>
+          <span id="artist">Loading presets…</span>
+        </div>
+        <button id="favorite" data-i="heart" title="Favorite preset"></button>
+      </div>
+      <button id="mix" title="Mix two presets (F9)">
+        <i data-i="layers"></i><span>Mix</span>
+      </button>
+      <button
+        id="vizOnly"
+        title="Hide all controls (H). Click the animation or press Esc to restore."
+        aria-label="Viz only"
+      >
+        <i data-i="eye-off"></i><span>Viz only</span>
+      </button>
+      <button id="full" title="Fullscreen (F)" data-i="maximize"></button>
+    </footer>
+    <div id="filePanel" class="panel popup" hidden>
+      <button data-command="file">Open audio…</button
+      ><button data-command="import">Open preset…</button>
+      <hr />
+      <button data-command="original">Save preset</button
+      ><button data-command="capture">Save image</button>
+    </div>
+    <div id="fxPanel" class="panel popup" hidden>
+      <button data-command="mix">Double preset <kbd>F9</kbd></button>
+      <button data-command="color">Randomize colors <kbd>C</kbd></button>
+      <button data-command="edit">Edit preset…</button>
+    </div>
+    <div id="menu" class="panel popup" hidden>
+      <div class="eyebrow">AUDIO SOURCE</div>
+      <button data-source="demo">
+        <i data-i="audio-waveform"></i>Demo signal
+      </button>
+      <button data-source="file"><i data-i="music"></i>Open audio file</button>
+      <button data-source="mic"><i data-i="mic"></i>Microphone</button>
+      <button data-source="tab">
+        <i data-i="monitor-speaker"></i>Tab or system audio
+      </button>
+      <small
+        >For system audio, enable audio sharing in your browser’s picker.</small
+      >
+    </div>
+    <input id="file" type="file" accept="audio/*" hidden />
+    <aside class="panel" aria-labelledby="panelTitle" hidden>
+      <div class="row heading">
+        <h2 id="panelTitle"></h2>
+        <span id="count" aria-live="polite"></span>
+        <button
+          id="import"
+          title="Import .milk or .milk2"
+          data-i="upload"
+        ></button>
+        <button id="close" title="Close (Esc)" data-i="x"></button>
+      </div>
+      <div id="catalog" hidden>
+        <label class="search"
+          ><i data-i="search"></i
+          ><input
+            id="query"
+            type="search"
+            aria-label="Search presets or artists"
+            placeholder="Search presets…"
+            autocomplete="off"
+        /></label>
+        <nav aria-label="Filter presets">
+          <button class="active">All</button><button>Single</button
+          ><button>Double</button><button>Favorites</button
+          ><button>Top 100</button>
+        </nav>
+        <input type="file" id="presetFile" accept=".milk,.milk2" hidden />
+        <div id="results" aria-label="Preset previews"></div>
+      </div>
+      <div id="controls" hidden>
+        <label
+          >Auto advance<select id="auto">
+            <option value="0">Off</option>
+            <option value="15">15 seconds</option>
+            <option value="30">30 seconds</option>
+            <option value="60">1 minute</option>
+            <option value="-1">On beat</option>
+          </select></label
+        >
+        <label
+          >Resolution<select id="quality">
+            <option value="960">Performance</option>
+            <option value="1600" selected>Balanced</option>
+            <option value="2560">High</option>
+            <option value="7680">Native</option>
+          </select></label
+        >
+        <label
+          >Frame limit<select id="fps">
+            <option>30</option>
+            <option selected>60</option>
+            <option>90</option>
+            <option>120</option>
+          </select></label
+        >
+        <label
+          >Audio sensitivity<input
+            id="gain"
+            type="range"
+            min=".2"
+            max="3"
+            value="1"
+            step=".05"
+        /></label>
+        <label
+          >Hue<input
+            id="hue"
+            type="range"
+            min="0"
+            max="6.283"
+            value="0"
+            step=".001"
+        /></label>
+        <button id="color"><i data-i="palette"></i>Randomize color</button>
+        <button id="edit"><i data-i="wand-sparkles"></i>Edit preset</button>
+        <button id="capture"><i data-i="camera"></i>Save image</button>
+        <button id="original">
+          <i data-i="download"></i>Save source preset
+        </button>
+        <div class="eyebrow">KEYBOARD</div>
+        <small
+          >Space · Random &nbsp; / &nbsp; ← → · Previous or next<br />P · Pause
+          &nbsp; / &nbsp; F · Fullscreen &nbsp; / &nbsp; H · Hide controls<br />C
+          · Color &nbsp; / &nbsp; L · Library &nbsp; / &nbsp; F9 · Mix</small
+        >
+        <small id="stats"></small>
+        <a href="LICENSE.txt" target="_blank"
+          >Credits and licenses</a
+        >
+      </div>
+      <div id="spritePanel" hidden>
+        <label
+          >Overlay<select id="sprite">
+            <option value="">None</option>
+            <option value="camera">Webcam</option>
+          </select></label
+        >
+        <label
+          >Opacity<input
+            id="opacity"
+            type="range"
+            min="0"
+            max="1"
+            step=".01"
+            value=".5"
+        /></label>
+      </div>
+      <div id="editor" hidden>
+        <textarea spellcheck="false" aria-label="MilkDrop source"></textarea>
+        <button id="apply">Apply changes</button
+        ><button id="saveText">Save edited source</button>
+        <small
+          >Edit parameters, shapes, waves and EEL equations here. New HLSL
+          shaders need the offline compiler.</small
+        >
+      </div>
+      <div id="mixer" hidden>
+        <div class="eyebrow">DOUBLE PRESET</div>
+        <label>Layer A<select id="first"></select></label>
+        <label>Layer B<select id="second"></select></label>
+        <label>Pattern<select id="pattern"></select></label>
+        <label
+          >Balance<input id="amount" type="range" min="0" max="1" step=".01"
+        /></label>
+        <button id="flip">Reverse pattern</button>
+        <button id="saveMix"><i data-i="download"></i>Export .milk2</button>
+        <div class="eyebrow">ADD TO LAYER A</div>
+        <label>Shape<select id="shape"></select></label>
+        <label>Wave<select id="wave"></select></label>
+        <small>Shape, wave and hue changes apply to the preview only.</small>
+        <button id="single">Return to layer A</button>
+      </div>
+    </aside>
+    <output hidden></output>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
