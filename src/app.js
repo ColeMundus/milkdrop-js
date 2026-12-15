@@ -61,16 +61,16 @@ function blobDownload(text, name) {
 for (let item of list) {
   let parts = item.f.replace(/\.milk2?$/, "").split(" - ");
   item.name = parts.pop();
-  item.artist = parts.join(" × ") || "milkdrop-js";
+  item.artist = parts.join(" × ") || "MilkDrop 3";
 }
 const singles = list.filter((x) => x.count === 1 && !x.issues.length);
-const good = list.filter((x) => !x.issues.length);
+
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const favorites = new Set(
-  JSON.parse(localStorage.mdFavorites || "[]").filter((i) => list[i]),
+  JSON.parse(localStorage.milkdropJs479Favorites || "[]").filter((i) => list[i]),
 );
 let index =
-    top[0]?.id ?? 0,
+    list.find((x) => x.f.endsWith("Information Process3.milk"))?.id ?? 0,
   paused = false,
   stamp = 0,
   time = 0,
@@ -102,7 +102,7 @@ const drawer = gallery({
 });
 function toggleFavorite(i) {
   favorites.has(i) ? favorites.delete(i) : favorites.add(i);
-  localStorage.mdFavorites = JSON.stringify([...favorites]);
+  localStorage.milkdropJs479Favorites = JSON.stringify([...favorites]);
   $("favorite").classList.toggle("on", favorites.has(index));
 }
 function results(reset = false) {
@@ -206,9 +206,9 @@ function random() {
       : filter === 3
         ? list.filter((x) => favorites.has(x.id))
         : filter
-          ? good.filter((x) => x.count === filter)
-          : good;
-  load(pick((pool.length > 1 ? pool : good).filter((x) => x.id !== index)).id);
+          ? list.filter((x) => x.count === filter)
+          : list;
+  load(pick((pool.length > 1 ? pool : list).filter((x) => x.id !== index)).id);
 }
 function toggle() {
   paused = !paused;
