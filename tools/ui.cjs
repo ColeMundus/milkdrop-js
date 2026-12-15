@@ -18,7 +18,7 @@ const { chromium } = require("playwright"),
     p.on("pageerror", (e) => issues.push(e.message));
     await p.goto(process.env.BASE_URL||"http://127.0.0.1:8733");
     await p.waitForFunction(() =>
-      document.querySelector("#title").textContent.startsWith("starfield sectors"),
+      document.querySelector("#title").textContent.startsWith("Information"),
     );
     await p.click("#source");
     await p.click("[data-source=mic]");
@@ -77,6 +77,7 @@ const { chromium } = require("playwright"),
     await p.click("#library");
     await p.click("nav button:last-child");
     console.log("playlist", await p.locator("#results .choose").count());
+    assert.equal(await p.locator("#results .choose").count(), 100);
     assert.deepEqual(issues, []);
   } finally {
     await browser.close();

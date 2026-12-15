@@ -3,7 +3,7 @@ PSVERSION=2
 PSVERSION_WARP=2
 PSVERSION_COMP=2
 [preset00]
-fRating=0.000000
+fRating=5.0000
 fGammaAdj=1.980001
 fDecay=0.500000
 fVideoEchoZoom=0.999998
@@ -125,13 +125,13 @@ wave_1_init6=t6 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_1_init7=t7 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_1_init8=t8 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_1_init9=
-wave_1_per_frame1=tm = time*.1;
+wave_1_per_frame1=tm = (time*1.70)*.1;
 wave_1_per_frame2=t1 = t1*sin(tm*t4) + (1-t1)*sin(tm*t7);
 wave_1_per_frame3=t2 = t2*sin(tm*t5) + (1-t2)*sin(tm*t8);
 wave_1_per_frame4=t3 = t3*sin(tm*t6) + (1-t3)*sin(tm*1);
 wave_1_per_frame5=
-wave_1_per_frame6=tic = min(time - tin,1);
-wave_1_per_frame7=tin = time;
+wave_1_per_frame6=tic = min((time*1.70) - tin,1);
+wave_1_per_frame7=tin = (time*1.70);
 wave_1_per_frame8=
 wave_1_per_frame9=tva = (tic*q1*.5);
 wave_1_per_frame10=tvb = (tic*q2*.5);
@@ -172,13 +172,13 @@ wave_2_init6=t6 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_2_init7=t7 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_2_init8=t8 = 1 + (rand(101)*.01 - rand(101)*.01)*.3;
 wave_2_init9=
-wave_2_per_frame1=tm = time*.1;
+wave_2_per_frame1=tm = (time*1.70)*.1;
 wave_2_per_frame2=t1 = t1*sin(tm*t4) + (1-t1)*sin(tm*t7);
 wave_2_per_frame3=t2 = t2*sin(tm*t5) + (1-t2)*sin(tm*t8);
 wave_2_per_frame4=t3 = t3*sin(tm*t6) + (1-t3)*sin(tm*1);
 wave_2_per_frame5=
-wave_2_per_frame6=tic = min(time - tin,1);
-wave_2_per_frame7=tin = time;
+wave_2_per_frame6=tic = min((time*1.70) - tin,1);
+wave_2_per_frame7=tin = (time*1.70);
 wave_2_per_frame8=
 wave_2_per_frame9=tva = (tic*q1*.5);
 wave_2_per_frame10=tvb = (tic*q2*.5);
@@ -325,8 +325,8 @@ per_frame_1=dec_med = pow (0.9, 30/fps);
 per_frame_2=dec_slow = pow (0.99, 30/fps);
 per_frame_3=beat = max (max (bass, mid), treb); 
 per_frame_4=avg = avg*dec_slow + beat*(1-dec_slow);
-per_frame_5=is_beat = above(beat, .5+avg+peak) * above (time, t0+.2);
-per_frame_6=t0 = is_beat*time + (1-is_beat)*t0;
+per_frame_5=is_beat = above(beat, .5+avg+peak) * above ((time*1.70), t0+.2);
+per_frame_6=t0 = is_beat*(time*1.70) + (1-is_beat)*t0;
 per_frame_7=peak = is_beat * beat + (1-is_beat)*peak*dec_med;
 per_frame_8=index = (index + is_beat) %8;
 per_frame_9=index2 = (index2 + is_beat*bnot(index))%4;

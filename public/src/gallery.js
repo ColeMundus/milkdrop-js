@@ -71,7 +71,8 @@ export function gallery({
   const count = document.getElementById("count");
   const query = document.getElementById("query");
   const tabs = [...document.querySelectorAll("#catalog nav button")];
-  const rank = new Map(top.slice(0,20).map((item,i)=>[item.f,i]));
+  const first = [5, 69, 54, 47, 30, 13, 56, 7, 64, 42, 12, 65, 53, 115, 75, 61];
+  const rank = new Map(first.map((id, i) => [id, i]));
   area.addEventListener("scroll", motion.stop, { passive: true });
   function render(index, filter, reset = false) {
     motion.stop();
@@ -86,7 +87,7 @@ export function gallery({
     if (!q && filter === 0)
       items.sort(
         (a, b) =>
-          (rank.get(a.f) ?? 100) - (rank.get(b.f) ?? 100),
+          (rank.get(images[a.f]) ?? 100) - (rank.get(images[b.f]) ?? 100),
       );
     tabs.forEach((tab, i) => {
       tab.classList.toggle("active", i === filter);

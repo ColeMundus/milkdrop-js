@@ -23,7 +23,7 @@ const { chromium } = require("playwright"),
       });
       await p.goto(process.env.BASE_URL || "http://localhost:8733/");
       await p.waitForFunction(() =>
-        document.querySelector("h1").textContent.includes("starfield sectors"),
+        document.querySelector("h1").textContent.includes("Information"),
       );
       await p.waitForTimeout(600);
       const shot = async (n) => {
@@ -60,23 +60,23 @@ const { chromium } = require("playwright"),
       if (!(await p.locator("#catalog").isVisible())) await p.click("#library");
       await p.waitForTimeout(800);
       await shot("gallery");
-      assert.equal(await p.locator(".tile").count(), 146);
+      assert.equal(await p.locator(".tile").count(), 479);
       if (width > 500) {
         await p.locator(".tile .choose").nth(1).hover();
         await p.waitForSelector(".previewing canvas");
-        assert.match(await p.textContent("h1"), /starfield sectors/);
+        assert.match(await p.textContent("h1"), /Information/);
       }
       await p.click(".tile:nth-child(2) .save");
       await p.click("nav button:nth-child(4)");
       assert.equal(await p.locator(".tile").count(), 1);
       await p.click(".tile .choose");
       await p.waitForFunction(
-        () => document.querySelector("h1").textContent === "the drain to heaven",
+        () => document.querySelector("h1").textContent === "LSD2",
       );
       if (!(await p.locator("#catalog").isVisible())) await p.click("#library");
       await p.click("nav button:first-child");
-      await p.fill("#query", "Orbit");
-      assert.ok(await p.locator(".tile").count() >= 1);
+      await p.fill("#query", "turbulences");
+      assert.equal(await p.locator(".tile").count(), 3);
       await p.click("nav button:nth-child(3)");
       assert.equal(await p.locator(".tile").count(), 1);
       await p.click("#close");
