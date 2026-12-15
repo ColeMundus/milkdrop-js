@@ -1,0 +1,33 @@
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_additive=0
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=4
+shapecode_0_x=0.000
+shapecode_0_y=0.500
+shapecode_0_rad=1.03630
+shapecode_0_ang=0.00000
+shapecode_0_tex_ang=0.12566
+shapecode_0_tex_zoom=1.51878
+shapecode_0_r=0.000
+shapecode_0_g=1.000
+shapecode_0_b=0.000
+shapecode_0_a=0.960
+shapecode_0_r2=0.000
+shapecode_0_g2=1.000
+shapecode_0_b2=0.000
+shapecode_0_a2=1.000
+shapecode_0_border_r=1.000
+shapecode_0_border_g=0.000
+shapecode_0_border_b=0.000
+shapecode_0_border_a=0.000
+shape_0_init1=vx = 0
+shape_0_per_frame1=rad = 2;
+shape_0_per_frame2=h = sqrt(2);
+shape_0_per_frame3=w = 0.004;
+shape_0_per_frame4=
+shape_0_per_frame5=x = if(1-equal(instance,0),if(1-equal(instance,1),if(1-equal(instance,2),w - h*0.5*q10,1-w + h*0.5*q10),0.5),0.5);
+shape_0_per_frame6=y = if(1-equal(instance,0),if(1-equal(instance,1),0.5,w - h*0.5*q9),1-w + h*0.5*q9);
+shape_0_per_frame7=g = if(1-equal(instance,0),if(1-equal(instance,1),0,1),1);
+shape_0_per_frame8=g2 = g;

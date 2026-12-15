@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "eel-wasm": "^0.0.17",
+    "lucide-static": "^1.91.0",
+    "milkdrop-preset-utils": "^0.2.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "prettier": "^3.10.3"
+  },
+  "name": "milkdrop-js",
+  "private": true,
+  "scripts": {
+    "start": "python3 serve.py",
+    "build": "bun build tools/eel/src/index.ts --outfile tools/eel.mjs --target=node && bun build tools/eel/browser.ts --outfile public/vendor/eel.js && bun build tools/import.js --outfile public/vendor/import.js --minify && node tools/icons.cjs && node compile.cjs",
+    "test": "node tools/ui.cjs && node tools/gallery-test.cjs && node tools/smoke.cjs",
+    "previews": "node tools/previews.cjs"
+  }
+}
